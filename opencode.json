@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "name": "opencode-rag",
+  "version": "1.0.0",
+  "description": "OpenCode AI Knowledge Base (RAG)",
+  "instructions": [
+    "docs/*.md",
+    "rag/rules.yaml",
+    "rag/context.json"
+  ],
+  "agent": {
+    "rag-query": {
+      "description": "Tra cứu kiến thức OpenCode từ RAG",
+      "mode": "subagent",
+      "prompt": "{file:./docs/01-overview.md}",
+      "permission": {
+        "read": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  },
+  "configuration": {
+    "mcpServers": {}
+  }
+}

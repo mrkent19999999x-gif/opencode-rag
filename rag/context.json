@@ -1,0 +1,34 @@
+{
+  "project": {
+    "name": "opencode-rag",
+    "version": "1.0.0",
+    "type": "Knowledge Base (RAG) for OpenCode AI",
+    "description": "Tài liệu RAG đầy đủ về cấu hình, agents, skills, MCP, permissions của OpenCode"
+  },
+  "rag_mechanism": {
+    "type": "opencode-instructions",
+    "config_field": "instructions",
+    "config_file": "opencode.json",
+    "supported_patterns": ["*.md", "glob/**/*.md", "remote URL"],
+    "how_it_works": "OpenCode đọc các file .md được liệt kê trong instructions field và inject vào context LLM"
+  },
+  "docs_index": {
+    "01-overview.md": "Tổng quan OpenCode: concepts, tính năng, core concepts",
+    "02-installation.md": "Hướng dẫn cài đặt: curl, npm, brew, docker",
+    "03-configuration.md": "Cấu hình opencode.json: instructions, agents, permissions",
+    "04-rules-agents.md": "Rules (AGENTS.md) và Agents (primary, subagent, custom)",
+    "05-skills.md": "Skills: SKILL.md format, discovery, permissions",
+    "06-mcp-servers.md": "MCP Servers: config, transport types (stdio/http/sse)",
+    "07-providers-models.md": "Providers & Models: Zen, Anthropic, OpenAI, OpenRouter",
+    "08-permissions.md": "Permissions: allow/ask/deny, global, per-agent, task",
+    "09-tools-commands.md": "Tools & Commands: built-in tools, CLI, TUI, keybinds"
+  },
+  "key_concepts": {
+    "rag": "Retrieval-Augmented Generation - cung cấp tài liệu tham khảo cho AI",
+    "instructions_field": "Cách tạo RAG trong opencode - load file .md vào context",
+    "skill": "Instructions load on-demand qua skill tool",
+    "agent": "AI assistant chuyên biệt với permissions riêng",
+    "mcp": "Model Context Protocol - kết nối tool/server ngoài",
+    "permission": "allow/ask/deny - kiểm soát hành động agent"
+  }
+}

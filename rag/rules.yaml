@@ -1,0 +1,43 @@
+# ============================================
+# OPENCODE RAG RULES & GUIDELINES
+# ============================================
+
+rules:
+  - id: "rag-via-instructions"
+    description: "Luôn dùng instructions field trong opencode.json để load docs"
+    critical:
+      - "instructions: ['docs/*.md']"
+      - "Hỗ trợ glob pattern và remote URL"
+
+  - id: "agent-config-patterns"
+    description: "Khi tạo agent mới, luôn dùng markdown frontmatter hoặc JSON"
+    critical_fields:
+      - "description (required)"
+      - "mode: primary | subagent | all"
+      - "permission: allow | ask | deny"
+
+  - id: "skill-requirements"
+    description: "SKILL.md phải có frontmatter name + description"
+    constraints:
+      - "name: 1-64 chars, lowercase, hyphen-separated"
+      - "description: 1-1024 chars"
+
+  - id: "permission-precedence"
+    description: "Permissions ghi đè theo thứ tự: global < agent < tool"
+    order:
+      - "1. Global permission (opencode.json)"
+      - "2. Agent permission override"
+      - "3. Last matching rule wins (glob pattern)"
+
+  - id: "rules-precedence"
+    description: "AGENTS.md precedence"
+    order:
+      - "1. Local AGENTS.md (traverse up từ cwd)"
+      - "2. Global ~/.config/opencode/AGENTS.md"
+      - "3. ~/.claude/CLAUDE.md (fallback)"
+
+commands:
+  init: "opencode -> /init  # Tạo AGENTS.md tự động"
+  connect: "opencode -> /connect  # Kết nối provider"
+  agent_create: "opencode agent create  # Tạo agent mới"
+  list_models: "opencode models  # List available models"
